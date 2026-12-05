@@ -11,6 +11,11 @@ app.use((req, res, next) => {
   const startedAt = new Date();
 
   res.on('finish', () => {
+
+
+
+
+      
     console.log(`${startedAt.toISOString()} - ${req.method} ${req.originalUrl}`);
   });
 
