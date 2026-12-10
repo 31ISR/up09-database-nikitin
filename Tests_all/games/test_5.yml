@@ -1,0 +1,25 @@
+info:
+  name: test_5
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: https://animated-space-palm-tree-7vqv4w4xp5pqhpq9x-3000.app.github.dev/api/games/5
+  body:
+    type: json
+    data: |-
+      {
+        "title":"pc",
+        "company_id": "2",
+        "price": "11",
+        "created": "specifically to delete"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

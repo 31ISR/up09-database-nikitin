@@ -1,0 +1,16 @@
+info:
+  name: test4
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: https://animated-space-palm-tree-7vqv4w4xp5pqhpq9x-3000.app.github.dev/api/tetos
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

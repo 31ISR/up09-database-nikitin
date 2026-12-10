@@ -1,0 +1,23 @@
+info:
+  name: test5
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: https://animated-space-palm-tree-7vqv4w4xp5pqhpq9x-3000.app.github.dev/api/companies/7
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Удалить",
+        "ceo": "Удалить_2"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

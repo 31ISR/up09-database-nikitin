@@ -1,0 +1,23 @@
+info:
+  name: test2
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: https://animated-space-palm-tree-7vqv4w4xp5pqhpq9x-3000.app.github.dev/api/tetos
+  body:
+    type: json
+    data: |-
+      {
+        "title":"Удалить",
+        "fat":"Удалить"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
