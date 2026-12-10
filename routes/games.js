@@ -12,7 +12,7 @@ router.get("/", (req, res) => {
 router.post("/", (req, res) => {
     const title = String(req.body?.title ?? "").trim()
 
-    const company_id = Number(req.body?.company_id)
+    const game_id = Number(req.body?.game_id)
 
     const price = Number(req.body?.price)
 
@@ -21,8 +21,8 @@ router.post("/", (req, res) => {
     if (!title) {
         return res.status(400).json({ error: "title обязателен" })
     }
-    if (!company_id) {
-        return res.status(400).json({ error: "company_id обязателен" })
+    if (!game_id) {
+        return res.status(400).json({ error: "game_id обязателен" })
     }
     if (!price) {
         return res.status(400).json({ error: "price обязателен" })
@@ -30,7 +30,7 @@ router.post("/", (req, res) => {
     if (!created) {
         return res.status(400).json({ error: "created обязателен" })
     }
-    const result = db.prepare("INSERT INTO games (title,company_id,price,created) values (?,?,?,?)").run(title, company_id,price,created)
+    const result = db.prepare("INSERT INTO games (title,game_id,price,created) values (?,?,?,?)").run(title, game_id,price,created)
 
     const game = db.prepare("SELECT * FROM games WHERE id - ?").get(result.lastInsertRowid)
 
@@ -76,21 +76,28 @@ router.patch("/:id", (req,res) =>{
     return res.status(400).json({ error: "id должен быть целым положительным числом" })
   }
 
-  game = db.prepare("SELECT * FROM games WHERE id = ?").get(id)
+  const game = db.prepare("SELECT * FROM games WHERE id = ?").get(id)
 
   const title = String(req.body?.title ?? "").trim()
   if (title) {
       game.title = title
-      const result = db.prepare ("UPDATE companys SET title = ? WHERE id = ?").run(id)
+      const result = db.prepare ("UPDATE games SET title = ? WHERE id = ?").run(title,id)
   }
-  const done = Boolean(req.body?.done ?? "")
-
-    if (done) {
-    games.done = done
-    const result = db.prepare ("UPDATE companys SET done = ? WHERE id = ?").run(done)
+  const company_id = String(req.body?.company_id ?? "").trim()
+  if (company_id) {
+      game.company_id = company_id
+      const result = db.prepare ("UPDATE games SET company_id = ? WHERE id = ?").run(company_id,id)
   }
-
-  const game = db.prepare("SELECT * FROM games WHERE id = ?").get(id)
+  const price = String(req.body?.price ?? "").trim()
+  if (price) {
+      game.price = price
+      const result = db.prepare ("UPDATE games SET price = ? WHERE id = ?").run(price,id)
+  }
+  const created = String(req.body?.created ?? "").trim()
+  if (created) {
+      game.created = created
+      const result = db.prepare ("UPDATE games SET created = ? WHERE id = ?").run(created,id)
+  }
   res.status(200).json(game)
 })
 

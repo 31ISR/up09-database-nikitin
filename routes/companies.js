@@ -4,8 +4,8 @@ const db = require('../db');
 const router = express.Router();
 
 router.get("/", (req, res) => {
-  const companies = db.prepare("SELECT * FROM companies ORDER BY id").all()
-  res.json(companies)
+  const tetos = db.prepare("SELECT * FROM tetos ORDER BY id").all()
+  res.json(tetos)
 })
 
 
@@ -20,9 +20,9 @@ router.post("/", (req, res) => {
     if (!ceo) {
         return res.status(400).json({ error: "ceo обязателен" })
     }
-    const result = db.prepare("INSERT INTO companies (title,ceo) values (?,?)").run(title, ceo)
+    const result = db.prepare("INSERT INTO tetos (title,ceo) values (?,?)").run(title, ceo)
 
-    const company = db.prepare("SELECT * FROM companies WHERE id - ?").get(result.lastInsertRowid)
+    const company = db.prepare("SELECT * FROM tetos WHERE id - ?").get(result.lastInsertRowid)
 
     res.status(201).json(company)
 
@@ -36,7 +36,7 @@ router.get("/:id", (req,res) => {
     return res.status(400).json({ error: "id должен быть целым положительным числом" })
   }
 
-  const company = db.prepare("SELECT * FROM companies WHERE id = ?").get(id)
+  const company = db.prepare("SELECT * FROM tetos WHERE id = ?").get(id)
 
   if (!company) return res.status(404).json({error: "Компания не найден "})
 
@@ -50,7 +50,7 @@ router.delete("/:id", (req,res) => {
     return res.status(400).json({ error: "id должен быть целым положительным числом" })
   }
 
-  const results = db.prepare("DELETE FROM companies WHERE id = ?").run(id)
+  const results = db.prepare("DELETE FROM tetos WHERE id = ?").run(id)
 
   if(results.changes === 0){
     return res.status(404).json({error: "Компания не найден"})
@@ -66,21 +66,18 @@ router.patch("/:id", (req,res) =>{
     return res.status(400).json({ error: "id должен быть целым положительным числом" })
   }
 
-  company = db.prepare("SELECT * FROM companies WHERE id = ?").get(id)
+  const company = db.prepare("SELECT * FROM companies WHERE id = ?").get(id)
 
   const title = String(req.body?.title ?? "").trim()
   if (title) {
       company.title = title
-      const result = db.prepare ("UPDATE projects SET title = ? WHERE id = ?").run(id)
+      const result = db.prepare ("UPDATE companies SET title = ? WHERE id = ?").run(title,id)
   }
-  const done = Boolean(req.body?.done ?? "")
-
-    if (done) {
-    companies.done = done
-    const result = db.prepare ("UPDATE projects SET done = ? WHERE id = ?").run(done)
+  const ceo = String(req.body?.ceo ?? "").trim()
+  if (ceo) {
+      company.ceo = ceo
+      const result = db.prepare ("UPDATE companies SET ceo = ? WHERE id = ?").run(ceo,id)
   }
-
-  const company = db.prepare("SELECT * FROM companies WHERE id = ?").get(id)
   res.status(200).json(company)
 })
 

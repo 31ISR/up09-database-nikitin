@@ -66,21 +66,18 @@ router.patch("/:id", (req,res) =>{
     return res.status(400).json({ error: "id должен быть целым положительным числом" })
   }
 
-  teto = db.prepare("SELECT * FROM tetos WHERE id = ?").get(id)
+  const teto = db.prepare("SELECT * FROM tetos WHERE id = ?").get(id)
 
   const title = String(req.body?.title ?? "").trim()
   if (title) {
       teto.title = title
-      const result = db.prepare ("UPDATE projects SET title = ? WHERE id = ?").run(id)
+      const result = db.prepare ("UPDATE tetos SET title = ? WHERE id = ?").run(title,id)
   }
-  const done = Boolean(req.body?.done ?? "")
-
-    if (done) {
-    tetos.done = done
-    const result = db.prepare ("UPDATE projects SET done = ? WHERE id = ?").run(done)
+  const fat = String(req.body?.fat ?? "").trim()
+  if (fat) {
+      teto.fat = fat
+      const result = db.prepare ("UPDATE tetos SET fat = ? WHERE id = ?").run(fat,id)
   }
-
-  const teto = db.prepare("SELECT * FROM tetos WHERE id = ?").get(id)
   res.status(200).json(teto)
 })
 
